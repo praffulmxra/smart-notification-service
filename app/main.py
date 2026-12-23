@@ -1,11 +1,14 @@
-from fastapi import FastAPI,HTTPException,status
+from fastapi import Depends,FastAPI,HTTPException,status
 from uuid import uuid4
 from app.schemas import NotificationRequest,NotificationResponse,StatusResponse
+from sqlalchemy.orm import Session
+from app.database import Base, engine, get_db
+from app.models import Notification
 
 app = FastAPI(
     title = "Smart Notification Service"
 )
-notifications_db: dict[str,dict]={}
+Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def home():
@@ -14,32 +17,43 @@ def home():
 
 @app.post("/send",response_model=NotificationResponse,status_code=status.HTTP_202_ACCEPTED)
 def sendresponse(
-    payload: NotificationRequest
+    payload: NotificationRequest,
+    db: Session = Depends(get_db)
 ):
     notification_id = str(uuid4())
-    notifications_db[notification_id] = {
-        "notification_id":notification_id,
-        "status" : "queued",
-        "channel" : None,
-        "recipient" : payload.recipient,
-        "message" : payload.message,
-        "type" : payload.type,
-        "idempotency_key" : payload.idempotency_key
-    }
+    new_notification = Notification(
+    id=notification_id,
+    recipient=payload.recipient,
+    message=payload.message,
+    type=payload.type,
+    idempotency_key=payload.idempotency_key,
+    status="queued",
+    channel=None,  
+    )
 
-    return {"notification_id":notification_id,"status":"queued"}
+    db.add(new_notification)
+    db.commit()
+    db.refresh(new_notification)
+
+    return {"notification_id":new_notification.id,
+            "status":new_notification.status,}
 
 
 
 
 @app.get("/status/{notification_id}",response_model=StatusResponse)
 def getresponse(
-    notification_id:str
+    notification_id:str,
+    db: Session = Depends(get_db)
 ):
-    record = notifications_db.get(notification_id)      
+    record = db.query(Notification).filter(Notification.id == notification_id).first()      
     if record is None:
         raise HTTPException(
             status_code = status.HTTP_404_NOT_FOUND,
             detail="Notification not found",
         )
-    return record
+    return{
+        "notification_id":record.id,
+        "status": record.status,
+        "channel": record.channel
+    }
