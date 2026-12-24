@@ -7,3 +7,5 @@ python-dotenv
 psycopg
 redis
 rq
+scikit-learn
+joblib

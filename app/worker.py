@@ -4,6 +4,7 @@ from app.database import SessionLocal
 from app.models import Notification
 from app.queue import notification_queue, redis_conn
 import time
+from app.router import get_channel_order
 
 FALLBACK_CHAIN = ["email", "sms", "push"]
 MAX_RETRIES_PER_CHANNEL = 2
@@ -19,7 +20,10 @@ def process_notification(notification_id: str):
             print(f"Notification {notification_id} not found")
             return 
 
-        for channel_name in FALLBACK_CHAIN:
+        category, channel_order = get_channel_order(notification.message)
+        print(f"[ML ROUTER] predicted='{category}' -> order={channel_order}")
+
+        for channel_name in channel_order:
             for attempt in range(MAX_RETRIES_PER_CHANNEL):
                 notification.attempts+=1
 
