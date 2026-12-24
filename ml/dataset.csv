@@ -1,0 +1,151 @@
+text,label
+"Your OTP is 482910. Do not share it with anyone.",urgent
+"Urgent: suspicious login detected on your account",urgent
+"Action required: your password will expire in 10 minutes",urgent
+"Payment failed for order #1024, retry immediately",urgent
+"Security alert: new device signed in from Mumbai",urgent
+"Verification code: 739104 valid for 5 minutes",urgent
+"Critical server outage detected on production",urgent
+"Account suspended due to unusual activity",urgent
+"Immediate attention needed: card declined",urgent
+"Reset your password using code 551290",urgent
+"Emergency maintenance starting in 15 minutes",urgent
+"Two-factor authentication code is 884210",urgent
+"Your flight gate has changed to B12, boarding now",urgent
+"Warning: storage limit 99% full",urgent
+"Alert: unauthorized transaction blocked",urgent
+"OTP: 319044 to complete your UPI transfer",urgent
+"Final notice: account will be locked in 2 hours",urgent
+"Suspicious payment of Rs. 14,500 attempted on your card",urgent
+"Action needed: verify your email address now",urgent
+"API key compromised, revoke immediately",urgent
+"Your debit card PIN was changed from an unknown device",urgent
+"Server CPU usage hit 98% on node-03",urgent
+"Emergency: database connection pool exhausted",urgent
+"Login attempt blocked from unrecognized IP address",urgent
+"Your session expired due to security policy, sign in again",urgent
+"Urgent payment due today to avoid service interruption",urgent
+"Code 602817 is your login verification PIN",urgent
+"Alert: SSL certificate expires in 24 hours",urgent
+"Fraud warning: did you authorize Rs. 8,999 at XYZ Store?",urgent
+"Immediate action: update your billing method to prevent suspension",urgent
+"Security breach detected in your workspace",urgent
+"Your account recovery code is 947120",urgent
+"Critical alert: disk space below 2% on main server",urgent
+"Card declined at checkout, retry with another method",urgent
+"Emergency weather alert issued for your area",urgent
+"Unauthorized access attempt detected on admin panel",urgent
+"Your KYC expires tomorrow, submit documents immediately",urgent
+"Time-sensitive: confirm your transfer of Rs. 25,000",urgent
+"Warning: multiple failed login attempts on your account",urgent
+"2FA disabled on your profile, contact support if not you",urgent
+"Order #7741 payment failed, slot expires in 15 minutes",urgent
+"Urgent: reschedule required for your flight AI-402",urgent
+"Passcode 118493 for password reset, expires in 3 mins",urgent
+"Account locked after 5 incorrect PIN attempts",urgent
+"Alert: high memory usage triggered auto-restart",urgent
+"Your bank flagged a transaction as potentially fraudulent",urgent
+"Action required: sign in to confirm your new recovery phone",urgent
+"Overdue invoice warning: service shuts down tonight",urgent
+"One-time password 553901 for net banking login",urgent
+"Critical bug: payment webhook returning 500 errors",urgent
+"Your order #4521 has been shipped and is on the way",info
+"Monthly invoice for December is now available",info
+"Thank you for your payment. Receipt attached.",info
+"Your support ticket #883 has been updated",info
+"Reminder: team standup meeting tomorrow at 10 AM",info
+"Delivery confirmed: your package arrived at the front door",info
+"Welcome to Smart Notification Service!",info
+"Your subscription has been renewed successfully",info
+"Weekly activity summary is ready to view",info
+"Profile details updated successfully",info
+"Booking confirmed for Friday at 7:00 PM",info
+"Your refund of Rs. 499 has been initiated",info
+"New comment on your project document",info
+"Report generation complete, ready for download",info
+"Check-in opens 24 hours before your departure",info
+"Payment received for invoice #2091, thank you",info
+"Your package is out for delivery today",info
+"Password changed successfully as requested",info
+"Appointment confirmed with Dr. Sharma for Monday 4 PM",info
+"Your monthly account statement is ready",info
+"Order #6102 packed and awaiting courier pickup",info
+"Ticket #412 marked as resolved by support team",info
+"You have 3 unread messages in your inbox",info
+"Scheduled backup completed without errors",info
+"Your ride is arriving in 4 minutes",info
+"New device added to your trusted list",info
+"Course completion certificate is now ready to download",info
+"Refund of Rs. 1,200 credited to your bank account",info
+"Meeting notes from yesterday's call have been shared",info
+"Your flight departs on schedule at 6:30 AM",info
+"Invoice #8842 generated for your cloud usage",info
+"Shipping address updated for order #3319",info
+"Your pull request was merged into main",info
+"Monthly usage report: 12,400 API calls made",info
+"Welcome aboard! Here is how to get started",info
+"Your library book is due back in 3 days",info
+"Train PNR status confirmed: Coach B2, Seat 44",info
+"Email preferences saved successfully",info
+"Order #5509 placed successfully, estimated delivery Tuesday",info
+"Your document upload has finished processing",info
+"Friend request accepted by Rahul",info
+"Calendar invite accepted: Project Review",info
+"Thank you for contacting support, we received your query",info
+"Your warranty registration is now active",info
+"Estimated arrival time updated to 8:15 PM",info
+"Data export complete, link valid for 7 days",info
+"Your plan automatically renewed for Rs. 299",info
+"New login recognized from your usual Chrome browser",info
+"Summary of your recent account activity",info
+"Your feedback has been submitted, thank you",info
+"Flash sale! Get 50% off on all electronics today",promo
+"Exclusive offer just for you: flat Rs. 300 discount",promo
+"Weekend deal: buy 1 get 1 free on selected items",promo
+"Limited time coupon code SAVE20 ends tonight",promo
+"Biggest festival sale of the year starts now!",promo
+"Upgrade to Pro and save 40% on annual plans",promo
+"Special discount unlocked for loyal customers",promo
+"New collection launched! Shop now for early access",promo
+"Free shipping on orders above Rs. 499 this week",promo
+"Mega clearance sale: up to 70% off everything",promo
+"Claim your bonus reward points before they expire",promo
+"Invite a friend and both get Rs. 200 cashback",promo
+"Hot deals inside: don't miss these price drops",promo
+"Subscribe now and get your first month free",promo
+"Cyber Monday specials are live — hurry!",promo
+"50% off ends tonight, use code FLASH50",promo
+"Unlock Rs. 500 off on your next order",promo
+"Black Friday early access starts exclusively for members",promo
+"Grab trending sneakers starting at Rs. 999",promo
+"Extra 15% cashback when you pay via UPI today",promo
+"Last chance: 30% off annual membership",promo
+"New arrival alert: winter jackets now 25% off",promo
+"Refer 3 friends and win a free voucher",promo
+"Weekend getaway deals: hotels up to 60% off",promo
+"Your cart misses you! Take 10% off to complete checkout",promo
+"Zero delivery fee on your next 3 food orders",promo
+"Festive bonanza: flat 40% off across all categories",promo
+"Try our premium plan free for 14 days",promo
+"Member exclusive: double reward points this weekend",promo
+"Mega discount coupon: GET250 on orders over Rs. 999",promo
+"Price drop alert on items in your wishlist",promo
+"Hurry! Only 6 hours left for our midnight sale",promo
+"Bundle and save: buy 2 courses, get 1 free",promo
+"Special birthday gift: flat 20% off just for you",promo
+"Seasonal sale live now, grab deals before stock runs out",promo
+"Pay with credit card for instant Rs. 1,000 discount",promo
+"Don't miss out: top picks under Rs. 499",promo
+"Early bird offer: 35% off tickets this week",promo
+"Cashback festival: win up to Rs. 500 on every order",promo
+"Limited edition drop now available — shop before it sells out",promo
+"Renew early and enjoy 2 months free",promo
+"Huge savings on laptops and accessories today",promo
+"Use promo code WELCOME100 on your first purchase",promo
+"Flash deal: flat 60% off for the next 3 hours",promo
+"Upgrade your workspace with 25% off monitors",promo
+"Get a free gift on every order above Rs. 1,499",promo
+"Weekend binge offer: 3 months OTT pass for Rs. 99",promo
+"Clearance event: last sizes at half price",promo
+"Shop now and earn 5x loyalty coins",promo
+"Special offer: save Rs. 750 on annual subscriptions",promo

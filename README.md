@@ -90,4 +90,4 @@ python -m pytest -v
 To test retries and fallbacks manually via `/docs`, include `[fail-email]`, `[fail-sms]`, or `[fail-push]` in the message body.
 
 ## Note on the ML Model
-The included classifier is trained on a compact 45-sample dataset to demonstrate end-to-end ML pipeline integration (`TfidfVectorizer` → `LogisticRegression` → `joblib`). Expanding the labeled dataset will directly improve accuracy on ambiguous `urgent`/`info` messages.
+The included classifier is trained on a compact 150-sample dataset to demonstrate end-to-end ML pipeline integration (`TfidfVectorizer` → `LogisticRegression` → `joblib`). Expanding the labeled dataset will directly improve accuracy on ambiguous `urgent`/`info` messages.
