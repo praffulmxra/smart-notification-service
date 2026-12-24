@@ -3,6 +3,11 @@ from app.channels import CHANNELS
 from app.database import SessionLocal
 from app.models import Notification
 from app.queue import notification_queue, redis_conn
+import time
+
+FALLBACK_CHAIN = ["email", "sms", "push"]
+MAX_RETRIES_PER_CHANNEL = 2
+BASE_DELAY = 2
 
 def process_notification(notification_id: str):
     db = SessionLocal()
@@ -14,15 +19,32 @@ def process_notification(notification_id: str):
             print(f"Notification {notification_id} not found")
             return 
 
-        channel_name = "email"
-        notification.attempts +=1
+        for channel_name in FALLBACK_CHAIN:
+            for attempt in range(MAX_RETRIES_PER_CHANNEL):
+                notification.attempts+=1
 
-        success = CHANNELS[channel_name].send(notification.recipient,notification.message)
+                success = CHANNELS[channel_name].send(notification.recipient,notification.message)
 
-        notification.channel = channel_name
-        notification.status = "sent" if success else "failed"
+                if success:
+                    notification.channel = channel_name
+                    notification.status = "sent"
+                    db.commit()
 
+                    print(f"Delivered via {channel_name} on attempt {notification.attempts}")
+                    return
+
+                else:
+                    if attempt < MAX_RETRIES_PER_CHANNEL-1:
+                        delay = BASE_DELAY * (2**attempt)
+                        print(f"[{channel_name.upper()}] retrying in {delay}s...")
+                        time.sleep(delay)
+
+            print(f"[{channel_name.upper()}] exhausted retries, trying fallback...")
+
+        notification.status = "failed"
+        notification.channel = None
         db.commit()
+        print(f"All channels failed for notification {notification.id}")
 
     finally:
         db.close()    
