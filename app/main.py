@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 from app.database import Base, engine, get_db
 from app.models import Notification
 from sqlalchemy.exc import IntegrityError
+from app.queue import notification_queue
+from app.worker import process_notification
 
 app = FastAPI(
     title = "Smart Notification Service"
@@ -62,6 +64,7 @@ def sendresponse(
         raise
 
     db.refresh(new_notification)
+    notification_queue.enqueue(process_notification, new_notification.id)
     return {"notification_id":new_notification.id,
             "status":new_notification.status,}
 
