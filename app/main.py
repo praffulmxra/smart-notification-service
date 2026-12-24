@@ -4,6 +4,7 @@ from app.schemas import NotificationRequest,NotificationResponse,StatusResponse
 from sqlalchemy.orm import Session
 from app.database import Base, engine, get_db
 from app.models import Notification
+from sqlalchemy.exc import IntegrityError
 
 app = FastAPI(
     title = "Smart Notification Service"
@@ -20,6 +21,17 @@ def sendresponse(
     payload: NotificationRequest,
     db: Session = Depends(get_db)
 ):
+    existing = (
+        db.query(Notification)
+        .filter(Notification.idempotency_key == payload.idempotency_key)
+        .first()
+    )
+    if existing:
+        return{
+            "notification_id": existing.id,
+            "status": existing.status
+        }
+    
     notification_id = str(uuid4())
     new_notification = Notification(
     id=notification_id,
@@ -32,9 +44,24 @@ def sendresponse(
     )
 
     db.add(new_notification)
-    db.commit()
-    db.refresh(new_notification)
+    try:
+        db.commit()
 
+    except IntegrityError:
+        db.rollback()
+        existing = (
+            db.query(Notification)
+            .filter(Notification.idempotency_key == payload.idempotency_key)
+            .first()
+        )
+        if existing:
+            return{
+                "notification_id": existing.id,
+                "status": existing.status
+            }
+        raise
+
+    db.refresh(new_notification)
     return {"notification_id":new_notification.id,
             "status":new_notification.status,}
 
