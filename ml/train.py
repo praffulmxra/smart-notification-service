@@ -2,9 +2,10 @@ from pathlib import Path
 import joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.model_selection import cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
+from sklearn.dummy import DummyClassifier
 import csv
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -86,6 +87,16 @@ def main() -> None:
     preds = model.predict(X_test)
     print("Evaluation on test split:")
     print(classification_report(y_test, preds))
+    
+    labels_order = sorted(VALID_LABELS)
+    print(f"Confusion matrix (rows=actual, cols=predicted, order={labels_order}):")
+    print(confusion_matrix(y_test, preds, labels=labels_order))
+    print()
+
+    baseline = DummyClassifier(strategy="most_frequent")
+    baseline.fit(X_train, y_train)
+    baseline_acc = baseline.score(X_test, y_test)
+    print(f"Majority-class baseline accuracy: {baseline_acc:.2f} ({baseline_acc * 100:.1f}%)\n")
 
     # Refit on full dataset before saving so the shipped model uses all rows
     model.fit(texts, labels)
